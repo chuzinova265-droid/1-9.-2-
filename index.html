@@ -1,0 +1,833 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=yes">
+    <title>Самостоятельная работа №9 | Математика</title>
+    <style>
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+        }
+
+        body {
+            background: #fef9e8;
+            font-family: 'Segoe UI', 'Roboto', 'Arial', sans-serif;
+            padding: 20px;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            min-height: 100vh;
+        }
+
+        .work-container {
+            max-width: 1200px;
+            width: 100%;
+            background: #fffaf0;
+            border-radius: 32px;
+            box-shadow: 0 20px 35px rgba(0, 0, 0, 0.1);
+            padding: 25px 30px 35px;
+        }
+
+        .header-title {
+            text-align: center;
+            margin-bottom: 20px;
+            border-bottom: 2px solid #d9c6a7;
+            padding-bottom: 15px;
+        }
+
+        .main-headline {
+            font-size: 2rem;
+            font-weight: 800;
+            color: #4e3b28;
+        }
+
+        .progress-area {
+            background: #f3ecd9;
+            border-radius: 60px;
+            padding: 10px 20px;
+            display: inline-block;
+            margin-bottom: 25px;
+            font-weight: bold;
+            color: #4e3b28;
+            font-size: 1.3rem;
+        }
+
+        .progress-text {
+            font-size: 1.5rem;
+            font-weight: 800;
+            background: #e3d5bc;
+            padding: 4px 14px;
+            border-radius: 40px;
+        }
+
+        .page {
+            display: none;
+            animation: fade 0.3s ease;
+        }
+
+        .active-page {
+            display: block;
+        }
+
+        @keyframes fade {
+            from { opacity: 0; transform: translateY(8px);}
+            to { opacity: 1; transform: translateY(0);}
+        }
+
+        .task-card {
+            background: #fffcf5;
+            border-radius: 28px;
+            padding: 20px 25px;
+            margin: 20px 0;
+            box-shadow: 0 6px 14px rgba(0, 0, 0, 0.05);
+            border: 1px solid #e9e0d0;
+        }
+
+        .task-title {
+            font-size: 1.6rem;
+            font-weight: 800;
+            margin-bottom: 20px;
+            border-left: 7px solid #c7a86b;
+            padding-left: 18px;
+        }
+        .task-number { color: #2c6e9e; }
+        .task-theme { color: #5c3f1f; }
+        .sub-task {
+            font-size: 1.2rem;
+            font-weight: 600;
+            color: #6a4e2a;
+            margin-bottom: 15px;
+        }
+        .question-text {
+            font-size: 1.25rem;
+            font-weight: 700;
+            color: #4b341d;
+            margin: 20px 0 12px;
+        }
+        .options-row {
+            display: flex;
+            flex-wrap: nowrap;
+            gap: 2rem;
+            margin: 15px 0 10px;
+            font-weight: bold;
+            font-size: 1.2rem;
+        }
+        .options-row label {
+            font-weight: 700;
+            color: #3d2b1a;
+            cursor: pointer;
+            display: inline-flex;
+            align-items: center;
+            gap: 6px;
+        }
+        input, select, textarea {
+            accent-color: #b97f44;
+            font-weight: bold;
+            font-size: 1rem;
+        }
+
+        .match-table {
+            display: flex;
+            gap: 30px;
+            flex-wrap: wrap;
+            justify-content: center;
+            margin: 20px 0;
+        }
+        .col {
+            flex: 0 1 340px;
+            min-width: 280px;
+        }
+        .expr-item {
+            background: #f7efdf;
+            margin: 12px 0;
+            padding: 14px 18px;
+            border-radius: 28px;
+            font-weight: 800;
+            font-size: 1.3rem;
+            color: #3f2c18;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            gap: 15px;
+            flex-wrap: wrap;
+        }
+        .expr-item select {
+            background: white;
+            border: 1px solid #cfb787;
+            border-radius: 32px;
+            padding: 8px 14px;
+            font-weight: bold;
+            font-size: 1rem;
+            width: 190px;
+        }
+
+        .task7-container {
+            margin: 20px auto;
+            max-width: 800px;
+        }
+        .expr-row-big {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            gap: 20px;
+            margin: 16px 0;
+            background: #fff4e6;
+            padding: 12px 20px;
+            border-radius: 60px;
+            font-size: 1.2rem;
+            font-weight: bold;
+        }
+        .expr-row-big span {
+            font-weight: 800;
+            font-size: 1.2rem;
+            flex: 1;
+        }
+        .numGroupSelectBig {
+            background: white;
+            border: 1px solid #c7aa76;
+            border-radius: 40px;
+            padding: 6px 18px;
+            font-weight: bold;
+            font-size: 1rem;
+            width: 210px;
+            text-align: center;
+        }
+
+        .compare-row {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            flex-wrap: wrap;
+            margin: 20px 0;
+            font-size: 1.2rem;
+            font-weight: bold;
+        }
+        .compareSelect {
+            background: white;
+            border: 1px solid #c7aa76;
+            border-radius: 40px;
+            padding: 6px 12px;
+            font-weight: bold;
+            font-size: 1rem;
+            width: 80px;
+            text-align: center;
+        }
+
+        .solution-input {
+            margin: 15px 0;
+        }
+        .solution-input label {
+            font-weight: 800;
+            font-size: 1.1rem;
+            color: #3a2a1a;
+            display: inline-block;
+            margin-right: 15px;
+        }
+        .solution-input input {
+            width: 90%;
+            padding: 10px 15px;
+            font-size: 1.1rem;
+            font-weight: bold;
+            border: 2px solid #e0cfb2;
+            border-radius: 40px;
+            background: white;
+        }
+        input::placeholder {
+            color: transparent;
+        }
+
+        .btn-group {
+            display: flex;
+            justify-content: flex-end;
+            gap: 20px;
+            margin-top: 35px;
+        }
+        button {
+            background: #c7a86b;
+            border: none;
+            padding: 12px 28px;
+            font-size: 1.1rem;
+            font-weight: bold;
+            color: white;
+            border-radius: 60px;
+            cursor: pointer;
+            transition: 0.2s;
+        }
+        button:hover {
+            background: #b58d4a;
+            transform: scale(0.97);
+        }
+        .error-msg {
+            color: #bc6f2c;
+            font-weight: bold;
+            margin-top: 10px;
+            background: #fff0dd;
+            padding: 8px 15px;
+            border-radius: 30px;
+        }
+        .result-block {
+            text-align: center;
+            background: #fef3e2;
+            padding: 20px;
+            border-radius: 48px;
+            margin: 20px 0;
+        }
+        .grade-big {
+            font-size: 2.8rem;
+            font-weight: 800;
+            margin: 15px 0;
+        }
+        .result-message {
+            font-size: 1.8rem;
+            font-weight: 700;
+            margin: 15px 0;
+        }
+        .result-stats {
+            font-size: 1.6rem;
+            font-weight: 600;
+            margin: 15px 0;
+        }
+        .reminder {
+            margin-top: 15px;
+            font-size: 1.2rem;
+            color: #a5612a;
+            font-weight: bold;
+        }
+        .star {
+            position: fixed;
+            bottom: 0;
+            pointer-events: none;
+            font-size: 1rem;
+            animation: flyUp 3.5s ease-out forwards;
+            z-index: 1000;
+            filter: drop-shadow(0 0 1px rgba(0,0,0,0.2));
+        }
+        @keyframes flyUp {
+            0% { transform: translateY(0) rotate(0deg); opacity: 1; bottom: 0; }
+            100% { transform: translateY(-100vh) rotate(360deg); opacity: 0; display: none; }
+        }
+        footer {
+            font-size: 0.8rem;
+            text-align: center;
+            margin-top: 20px;
+            color: #ab946f;
+        }
+        @media (max-width: 700px) {
+            .work-container { padding: 15px; }
+            .options-row { gap: 1rem; flex-wrap: wrap; }
+            .expr-row-big { flex-direction: column; text-align: center; gap: 10px; }
+        }
+    </style>
+</head>
+<body>
+<div class="work-container">
+    <div class="header-title">
+        <div class="main-headline">📐 Самостоятельная работа № 9</div>
+        <div style="font-size: 1.1rem; font-weight: bold; color:#7b5d3b;">Я считаю, я решаю, я всё точно понимаю!</div>
+        <div style="margin-top: 12px;">
+            <div class="progress-area">⭐ Прогресс: <span id="correctCounter" class="progress-text">0</span> / <span id="totalTasks">8</span></div>
+        </div>
+    </div>
+
+    <!-- ТИТУЛЬНАЯ СТРАНИЦА -->
+    <div id="page0" class="page active-page">
+        <div class="task-card" style="text-align: center;">
+            <div style="font-size:1.2rem; margin: 15px 0;">Введите фамилию и имя</div>
+            <input type="text" id="studentNameInput" autocomplete="off" style="width: 80%; padding: 12px; font-size:1.1rem; border-radius: 50px; border: 1px solid #c7aa76; font-weight: bold;">
+            <div id="regWarning" class="error-msg" style="margin-top: 10px;"></div>
+            <button id="startWorkBtn" style="margin-top: 25px; background: #8b6942;">🚀 Начать решать</button>
+        </div>
+    </div>
+
+    <!-- ЗАДАНИЕ 1 -->
+    <div id="page1" class="page">
+        <div class="task-card">
+            <div class="task-title"><span class="task-number">Задание 1.</span> <span class="task-theme">Тема: «Порядок действий в выражении».</span></div>
+            <div class="sub-task">Выбери верный ответ.</div>
+            <div class="question-text">1) В выражении 16 + 6 - 5 – 7 первым действием выполняется:</div>
+            <div class="options-row"><label><input type="radio" name="q1_1" value="A"> А) сложение</label><label><input type="radio" name="q1_1" value="B"> Б) вычитание</label></div>
+            <div class="question-text">2) В выражении (39 – 36) х 3 : 3 вторым действием выполняется:</div>
+            <div class="options-row"><label><input type="radio" name="q1_2" value="A"> А) вычитание</label><label><input type="radio" name="q1_2" value="B"> Б) деление</label><label><input type="radio" name="q1_2" value="C"> В) умножение</label></div>
+            <div class="question-text">3) В выражении 86 – 6 : 2 х 3 третьим действием выполняется:</div>
+            <div class="options-row"><label><input type="radio" name="q1_3" value="A"> А) вычитание</label><label><input type="radio" name="q1_3" value="B"> Б) деление</label><label><input type="radio" name="q1_3" value="C"> В) умножение</label></div>
+            <div class="question-text">4) В выражении 13 + 17 + (54 – 24) первым действием выполняется:</div>
+            <div class="options-row"><label><input type="radio" name="q1_4" value="A"> А) сложение</label><label><input type="radio" name="q1_4" value="B"> Б) вычитание</label></div>
+            <div class="question-text">5) В выражении 5 х 4 : 2 х 5 – 25 четвёртым действием выполняется:</div>
+            <div class="options-row"><label><input type="radio" name="q1_5" value="A"> А) вычитание</label><label><input type="radio" name="q1_5" value="B"> Б) умножение</label><label><input type="radio" name="q1_5" value="C"> В) деление</label></div>
+        </div>
+    </div>
+
+    <!-- ЗАДАНИЕ 2 -->
+    <div id="page2" class="page">
+        <div class="task-card">
+            <div class="task-title"><span class="task-number">Задание 2.</span> <span class="task-theme">Тема: «Названия компонентов математических действий».</span></div>
+            <div class="sub-task">Выбери верно названия компонентов действий.</div>
+            <div class="match-table" id="matchArea"></div>
+            <div id="matchErrorMsg" class="error-msg"></div>
+        </div>
+    </div>
+
+    <!-- ЗАДАНИЕ 3 -->
+    <div id="page3" class="page">
+        <div class="task-card">
+            <div class="task-title"><span class="task-number">Задание 3.</span> <span class="task-theme">Тема: «Составление числовых выражений».</span></div>
+            <div class="solution-input"><label>1) Из 35 вычесть разность чисел 54 и 19:</label> <input type="text" id="expr3_1" autocomplete="off"></div>
+            <div class="solution-input"><label>2) Произведение чисел 9 и 4 разделить на 6:</label> <input type="text" id="expr3_2" autocomplete="off"></div>
+            <div class="solution-input"><label>3) Частное чисел 72 и 9 умножить на 8:</label> <input type="text" id="expr3_3" autocomplete="off"></div>
+            <div class="solution-input"><label>4) К сумме чисел 27 и 27 прибавить 46:</label> <input type="text" id="expr3_4" autocomplete="off"></div>
+        </div>
+    </div>
+
+    <!-- ЗАДАНИЕ 4 -->
+    <div id="page4" class="page">
+        <div class="task-card">
+            <div class="task-title"><span class="task-number">Задание 4.</span> <span class="task-theme">Тема: «Решение задач разного вида».</span></div>
+            <p class="question-text">В школьный буфет привезли 60 булочек, а пирожков на 40 штук меньше. Сколько всего булочек и пирожков привезли?</p>
+            <div class="solution-input"><label>Решение:</label> <input type="text" id="task4_solution" autocomplete="off"></div>
+        </div>
+    </div>
+
+    <!-- ЗАДАНИЕ 5 -->
+    <div id="page5" class="page">
+        <div class="task-card">
+            <div class="task-title"><span class="task-number">Задание 5.</span> <span class="task-theme">Тема: «Решение задач разного вида».</span></div>
+            <p class="question-text">На тарелке лежало 9 конфет. На тарелку положили ещё 1 конфету, а потом съели 5 штук. Сколько конфет осталось?</p>
+            <div class="solution-input"><label>Решение:</label> <input type="text" id="task5_solution" autocomplete="off"></div>
+        </div>
+    </div>
+
+    <!-- ЗАДАНИЕ 6 -->
+    <div id="page6" class="page">
+        <div class="task-card">
+            <div class="task-title"><span class="task-number">Задание 6.</span> <span class="task-theme">Тема: «Решение задач разного вида».</span></div>
+            <p class="question-text">Мама купила 10 яблок. Сначала сыну дала 3 яблока, затем дочке отдала 3 яблока. Сколько яблок осталось?</p>
+            <div class="solution-input"><label>Решение:</label> <input type="text" id="task6_solution" autocomplete="off"></div>
+        </div>
+    </div>
+
+    <!-- ЗАДАНИЕ 7 -->
+    <div id="page7" class="page">
+        <div class="task-card">
+            <div class="task-title"><span class="task-number">Задание 7.</span> <span class="task-theme">Тема: «Выражения. Числовые выражения».</span></div>
+            <div class="sub-task">Выбери верную запись для выражений.</div>
+            <div id="numericExprBlock" class="task7-container"></div>
+        </div>
+    </div>
+
+    <!-- ЗАДАНИЕ 8 -->
+    <div id="page8" class="page">
+        <div class="task-card">
+            <div class="task-title"><span class="task-number">Задание 8.</span> <span class="task-theme">Тема: «Сравнение числовых выражений».</span></div>
+            <div class="sub-task">Вставь пропущенные знаки &lt;, &gt; или =.</div>
+            <div id="compareBlock"></div>
+        </div>
+    </div>
+
+    <!-- СТРАНИЦА РЕЗУЛЬТАТОВ -->
+    <div id="page9" class="page">
+        <div class="result-block">
+            <h2>✨ Результаты ✨</h2>
+            <div id="finalGradeText"></div>
+            <button id="finishWorkBtn" style="margin-top: 25px;">✅ Завершить работу</button>
+            <div class="reminder">Не забудь нажать на кнопку "Завершить работу!"</div>
+        </div>
+    </div>
+
+    <div class="btn-group">
+        <button id="nextBtn" style="background:#a77f48;">Следующее задание ▶</button>
+    </div>
+    <footer>Каждое задание – 1 балл.</footer>
+</div>
+
+<script>
+    // ----- КОНФИГУРАЦИЯ GOOGLE SHEETS (НЕ МЕНЯТЬ) -----
+    const SCRIPT_URL = 'https://script.google.com/macros/s/AKfycbzlqbLkEwFBmVuuo1o0Xj3SuJHe7BAuZHPgPaeydfyh3rEcsw5p2f8LkZziPaElGUgncA/exec';
+
+    let currentPage = 0;
+    let studentName = "";
+    let taskCorrect = [false, false, false, false, false, false, false, false];
+    let taskAttempted = [false, false, false, false, false, false, false, false];
+    const totalTasksCount = 8;
+    let starInterval = null;
+
+    // ---------- Вспомогательные функции ----------
+    function normalizeToNumber(expr) {
+        if (!expr) return NaN;
+        let s = expr.trim();
+        let eq = s.indexOf('=');
+        if (eq !== -1) s = s.substring(0, eq);
+        s = s.replace(/\s*[а-яa-z]+\.?\s*$/i, '');
+        s = s.replace(/\s+/g, '');
+        s = s.replace(/×/g, '*').replace(/x/g, '*').replace(/х/g, '*');
+        s = s.replace(/÷/g, '/').replace(/:/g, '/');
+        s = s.replace(/[^0-9+\-*/()]/g, '');
+        if (s === "") return NaN;
+        try { return Number(eval(s)); } catch(e) { return NaN; }
+    }
+
+    function containsNumbers(expr, requiredNumbers) {
+        let s = expr;
+        s = s.replace(/×/g, '*').replace(/x/g, '*').replace(/х/g, '*');
+        s = s.replace(/÷/g, '/').replace(/:/g, '/');
+        let numbers = s.match(/\d+/g);
+        if (!numbers) return false;
+        let numSet = numbers.map(Number);
+        for (let req of requiredNumbers) {
+            if (!numSet.includes(req)) return false;
+        }
+        return true;
+    }
+
+    // ---------- Проверки заданий (усиленные) ----------
+    function checkTask1() {
+        const q1 = document.querySelector('input[name="q1_1"]:checked')?.value;
+        const q2 = document.querySelector('input[name="q1_2"]:checked')?.value;
+        const q3 = document.querySelector('input[name="q1_3"]:checked')?.value;
+        const q4 = document.querySelector('input[name="q1_4"]:checked')?.value;
+        const q5 = document.querySelector('input[name="q1_5"]:checked')?.value;
+        return (q1 === 'A' && q2 === 'C' && q3 === 'A' && q4 === 'B' && q5 === 'A');
+    }
+
+    function checkTask2() {
+        let selected = {};
+        let errorDiv = document.getElementById("matchErrorMsg");
+        errorDiv.innerText = "";
+        for(let i=0;i<6;i++) {
+            let sel = document.getElementById(`matchSelect_${i}`).value;
+            if(!sel) return false;
+            if(Object.values(selected).includes(sel) && sel!=="") {
+                errorDiv.innerText = "Такой ответ уже выбран! Выбери другой!";
+                return false;
+            }
+            selected[i]=sel;
+        }
+        const correctMap = {
+            expr0: "разность чисел",
+            expr1: "частное чисел",
+            expr2: "сумма чисел",
+            expr3: "произведение чисел",
+            expr4: "делимое, делитель",
+            expr5: "уменьшаемое, вычитаемое"
+        };
+        for(let i=0;i<6;i++) if(selected[i] !== correctMap[`expr${i}`]) return false;
+        return true;
+    }
+
+    // Задание 3 – проверка каждого пункта
+    function checkTask3() {
+        const inputs = [
+            document.getElementById("expr3_1").value,
+            document.getElementById("expr3_2").value,
+            document.getElementById("expr3_3").value,
+            document.getElementById("expr3_4").value
+        ];
+        const expectedValues = [0, 6, 64, 100];
+        const requiredNumbers = [
+            [35, 54, 19],
+            [9, 4, 6],
+            [72, 9, 8],
+            [27, 27, 46]
+        ];
+        for (let i = 0; i < 4; i++) {
+            let val = normalizeToNumber(inputs[i]);
+            if (Math.abs(val - expectedValues[i]) > 0.0001) return false;
+            if (!containsNumbers(inputs[i], requiredNumbers[i])) return false;
+        }
+        return true;
+    }
+
+    // Задача 4
+    function checkTask4() {
+        let expr = document.getElementById("task4_solution").value;
+        let val = normalizeToNumber(expr);
+        if (Math.abs(val - 80) > 0.0001) return false;
+        return containsNumbers(expr, [60, 40]);
+    }
+
+    // Задача 5
+    function checkTask5() {
+        let expr = document.getElementById("task5_solution").value;
+        let val = normalizeToNumber(expr);
+        if (Math.abs(val - 5) > 0.0001) return false;
+        return containsNumbers(expr, [9, 1, 5]);
+    }
+
+    // Задача 6
+    function checkTask6() {
+        let expr = document.getElementById("task6_solution").value;
+        let val = normalizeToNumber(expr);
+        if (Math.abs(val - 4) > 0.0001) return false;
+        return containsNumbers(expr, [10, 3, 3]);
+    }
+
+    function checkTask7() {
+        let selects = document.querySelectorAll(".numGroupSelectBig");
+        if (!window.task7CorrectOrder) return false;
+        for(let i=0;i<selects.length;i++) if(selects[i].value !== window.task7CorrectOrder[i]) return false;
+        return true;
+    }
+
+    function checkTask8() {
+        let selects = document.querySelectorAll(".compareSelect");
+        let answers = [">", "=", "=", ">", "<", "<"];
+        for(let i=0;i<selects.length;i++) if(selects[i].value !== answers[i]) return false;
+        return true;
+    }
+
+    // ---------- Проверка, что все ответы на текущей странице заполнены ----------
+    function isPageFilled(pageNum) {
+        switch(pageNum) {
+            case 1:
+                let radios = ['q1_1','q1_2','q1_3','q1_4','q1_5'];
+                for(let r of radios) if(!document.querySelector(`input[name="${r}"]:checked`)) return false;
+                return true;
+            case 2:
+                for(let i=0;i<6;i++) if(!document.getElementById(`matchSelect_${i}`).value) return false;
+                return true;
+            case 3:
+                let fields = ['expr3_1','expr3_2','expr3_3','expr3_4'];
+                for(let f of fields) if(!document.getElementById(f).value.trim()) return false;
+                return true;
+            case 4: return document.getElementById("task4_solution").value.trim() !== "";
+            case 5: return document.getElementById("task5_solution").value.trim() !== "";
+            case 6: return document.getElementById("task6_solution").value.trim() !== "";
+            case 7:
+                let selects = document.querySelectorAll(".numGroupSelectBig");
+                for(let s of selects) if(s.value === "") return false;
+                return true;
+            case 8:
+                let comps = document.querySelectorAll(".compareSelect");
+                for(let c of comps) if(c.value === "") return false;
+                return true;
+            default: return false;
+        }
+    }
+
+    // ---------- Засчитывание балла за текущую страницу при переходе ----------
+    function checkAndMarkCurrentPage() {
+        if(currentPage<1 || currentPage>8) return;
+        let idx = currentPage-1;
+        if(taskAttempted[idx]) return;
+        if(!isPageFilled(currentPage)) return;
+        let isCorrect = false;
+        switch(currentPage) {
+            case 1: isCorrect = checkTask1(); break;
+            case 2: isCorrect = checkTask2(); break;
+            case 3: isCorrect = checkTask3(); break;
+            case 4: isCorrect = checkTask4(); break;
+            case 5: isCorrect = checkTask5(); break;
+            case 6: isCorrect = checkTask6(); break;
+            case 7: isCorrect = checkTask7(); break;
+            case 8: isCorrect = checkTask8(); break;
+        }
+        if(isCorrect) {
+            taskCorrect[idx] = true;
+            taskAttempted[idx] = true;
+            updateCounterUI();
+        }
+    }
+
+    function updateCounterUI() {
+        let correctCount = taskCorrect.filter(v=>v===true).length;
+        document.getElementById("correctCounter").innerText = correctCount;
+    }
+
+    function goToPage(pageNum) {
+        if(pageNum<0 || pageNum>9) return;
+        document.querySelectorAll('.page').forEach(p=>p.classList.remove('active-page'));
+        document.getElementById(`page${pageNum}`).classList.add('active-page');
+        currentPage = pageNum;
+        const nextBtn = document.getElementById("nextBtn");
+        if(currentPage === 9) {
+            nextBtn.style.display = "none";
+            startStarsAnimation();
+        } else {
+            nextBtn.style.display = "inline-flex";
+            stopStarsAnimation();
+        }
+        if(currentPage===9) showResults();
+    }
+
+    function startStarsAnimation() {
+        if(starInterval) clearInterval(starInterval);
+        starInterval = setInterval(() => {
+            if(currentPage !== 9) return;
+            for(let i=0;i<8;i++) {
+                let star = document.createElement('div');
+                star.classList.add('star');
+                const sym = ['★','☆','✧','✦','✶'];
+                star.innerText = sym[Math.floor(Math.random()*sym.length)];
+                const colors = ['#FFD966','#FFB347','#FF6B6B','#6B8E23','#9B59B6','#3498DB','#E67E22','#F4A261'];
+                star.style.color = colors[Math.floor(Math.random()*colors.length)];
+                star.style.left = Math.random() * window.innerWidth + 'px';
+                star.style.fontSize = (Math.random() * 18 + 10) + 'px';
+                star.style.animationDuration = (Math.random() * 2 + 2.5) + 's';
+                document.body.appendChild(star);
+                setTimeout(()=>star.remove(), 3500);
+            }
+        }, 700);
+    }
+
+    function stopStarsAnimation() {
+        if(starInterval) { clearInterval(starInterval); starInterval = null; }
+    }
+
+    function showResults() {
+        let correctCount = taskCorrect.filter(v=>v===true).length;
+        let errors = totalTasksCount - correctCount;
+        let grade = "", message = "";
+        if(correctCount===8) { grade="5"; message="Отличная работа! Высокий уровень знаний!"; }
+        else if(errors<=2) { grade="4"; message="Хорошо! Но ты можешь лучше!"; }
+        else if(errors<=5) { grade="3"; message="Уровень знаний средний. Надо ещё упорно тренироваться!"; }
+        else { grade="2"; message="Очень плохо! Запомни: упорные тренировки достигнут высоких результатов! Заставь себя тренироваться!"; }
+        document.getElementById("finalGradeText").innerHTML = `
+            <div class="grade-big">Оценка: ${grade}</div>
+            <div class="result-message">${message}</div>
+            <div class="result-stats">Из 8 заданий верно выполнено ${correctCount}. Ошибок ${errors}.</div>
+        `;
+    }
+
+    // ---------- Отправка в Google Sheets (без alert) ----------
+    function sendToSheet() {
+        let correctCount = taskCorrect.filter(v=>v===true).length;
+        let errors = totalTasksCount - correctCount;
+        let gradeMap = {8:"5",7:"4",6:"4",5:"3",4:"3",3:"3",2:"2",1:"2",0:"2"};
+        let grade = gradeMap[correctCount] || "2";
+        let fullName = studentName;
+
+        const data = {
+            name: fullName,
+            correct: correctCount,
+            total: totalTasksCount,
+            errors: errors,
+            grade: grade
+        };
+
+        fetch(SCRIPT_URL, {
+            method: 'POST',
+            mode: 'no-cors',
+            headers: { 'Content-Type': 'application/json' },
+            body: JSON.stringify(data)
+        });
+    }
+
+    // ---------- Построение заданий ----------
+    function buildTask2() {
+        let leftExpr = ["65 – 37","56 : 8","47 + 38","9 х 7","45 : 9","98 – 47"];
+        let options = ["произведение чисел", "уменьшаемое, вычитаемое", "разность чисел", "частное чисел", "сумма чисел", "делимое, делитель"];
+        let html = `<div class="col"><h4>Выражения</h4>`;
+        leftExpr.forEach((expr,idx)=>{
+            html+=`<div class="expr-item">${expr} <select id="matchSelect_${idx}"></select></div>`;
+        });
+        html+=`</div>`;
+        document.getElementById("matchArea").innerHTML = html;
+        for(let i=0;i<6;i++) {
+            let select = document.getElementById(`matchSelect_${i}`);
+            select.innerHTML = `<option value="">--выбери--</option>${options.map(opt=>`<option value="${opt}">${opt}</option>`).join('')}`;
+            select.addEventListener('change', () => {
+                let selected = {};
+                let errorDiv = document.getElementById("matchErrorMsg");
+                errorDiv.innerText = "";
+                for(let j=0;j<6;j++) {
+                    let val = document.getElementById(`matchSelect_${j}`).value;
+                    if(val && Object.values(selected).includes(val)) {
+                        errorDiv.innerText = "Такой ответ уже выбран! Выбери другой!";
+                        return;
+                    }
+                    selected[j]=val;
+                }
+            });
+        }
+    }
+
+    function buildTask7() {
+        let expressionsRaw = [
+            {text: "(27 + 2) х 2", type: "Числовое выражение"},
+            {text: "89 – 1", type: "Числовое выражение"},
+            {text: "54 : 9", type: "Числовое выражение"},
+            {text: "0 : 42", type: "Числовое выражение"},
+            {text: "3 < 18", type: "Не числовое выражение"},
+            {text: "а + 6 > 9", type: "Не числовое выражение"},
+            {text: "d х 8", type: "Не числовое выражение"},
+            {text: "4 = 4", type: "Не числовое выражение"}
+        ];
+        let numeric = expressionsRaw.filter(e => e.type === "Числовое выражение");
+        let nonNumeric = expressionsRaw.filter(e => e.type === "Не числовое выражение");
+        let shuffled = [];
+        while(numeric.length || nonNumeric.length) {
+            if(numeric.length && (shuffled.length===0 || shuffled[shuffled.length-1].type !== "Числовое выражение"))
+                shuffled.push(numeric.shift());
+            else if(nonNumeric.length) shuffled.push(nonNumeric.shift());
+            else if(numeric.length) shuffled.push(numeric.shift());
+        }
+        for(let i=0;i<shuffled.length;i++) {
+            let j = Math.floor(Math.random()*shuffled.length);
+            [shuffled[i], shuffled[j]] = [shuffled[j], shuffled[i]];
+        }
+        window.task7CorrectOrder = shuffled.map(e => e.type);
+        let html = "";
+        shuffled.forEach((expr) => {
+            html += `<div class="expr-row-big">
+                        <span>${expr.text}</span>
+                        <select class="numGroupSelectBig">
+                            <option value=""></option>
+                            <option value="Числовое выражение">Числовое выражение</option>
+                            <option value="Не числовое выражение">Не числовое выражение</option>
+                        </select>
+                     </div>`;
+        });
+        document.getElementById("numericExprBlock").innerHTML = html;
+    }
+
+    function buildTask8() {
+        let pairs = [
+            {left:"15 х 4", right:"15 + 15 + 15"},
+            {left:"72 х 5", right:"5 х 72"},
+            {left:"7 х 0", right:"0 х 16"},
+            {left:"(24 - 21) х 9", right:"2 х 9"},
+            {left:"3 х 0 + 6", right:"3 х 4"},
+            {left:"10 х 8 – 79", right:"79 х 2"}
+        ];
+        let html = "";
+        pairs.forEach((p,i)=>{
+            html+=`<div class="compare-row">${p.left} <select class="compareSelect" id="compSel${i}"><option value=""></option><option value=">">&gt;</option><option value="<">&lt;</option><option value="=">=</option></select> ${p.right}</div>`;
+        });
+        document.getElementById("compareBlock").innerHTML = html;
+    }
+
+    // ---------- Навигация ----------
+    document.getElementById("nextBtn").addEventListener("click",()=>{
+        if(currentPage===0) { alert("Сначала нажмите 'Начать решать'"); return; }
+        if(currentPage>=1 && currentPage<=8) {
+            checkAndMarkCurrentPage();
+        }
+        if(currentPage<9) goToPage(currentPage+1);
+    });
+
+    document.getElementById("startWorkBtn").addEventListener("click",()=>{
+        let nameRaw = document.getElementById("studentNameInput").value.trim();
+        if(nameRaw==="") { document.getElementById("regWarning").innerText = "Введите фамилию и имя!"; return; }
+        let parts = nameRaw.split(/\s+/);
+        if(parts.length===1) { document.getElementById("regWarning").innerText = "Напиши полную фамилию, имя (например: Иванов Иван)"; return; }
+        studentName = nameRaw;
+        document.getElementById("regWarning").innerText = "";
+        goToPage(1);
+    });
+
+    document.getElementById("finishWorkBtn").addEventListener("click",()=>{
+        sendToSheet();
+        // alert удалён — тихая отправка
+    });
+
+    // Инициализация
+    buildTask2();
+    buildTask7();
+    buildTask8();
+    updateCounterUI();
+    document.querySelectorAll('input, select').forEach(el=>el.setAttribute('autocomplete','off'));
+    document.getElementById("nextBtn").style.display = "inline-flex";
+</script>
+</body>
+</html>
